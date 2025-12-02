@@ -52,7 +52,7 @@ function login($user) {
 function logout() {
     session_unset();
     session_destroy();
-    redirect('login.php');
+    header('location:login.php');
 }
 
 // Verificar timeout de sessão (30 minutos)
