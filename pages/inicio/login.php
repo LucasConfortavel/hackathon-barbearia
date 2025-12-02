@@ -1,39 +1,6 @@
 <?php
-require_once 'config/database.php';
-require_once 'config/auth.php';
 
-// Se já estiver logado, redirecionar para dashboard
-if (isLoggedIn()) {
-    redirect('dashboard.php');
-}
 
-$error = '';
-
-// Processar login
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = sanitize($_POST['email'] ?? '');
-    $senha = $_POST['senha'] ?? '';
-    
-    if (empty($email) || empty($senha)) {
-        $error = 'Por favor, preencha todos os campos.';
-    } else {
-        try {
-            $db = getDB();
-            $stmt = $db->prepare("SELECT * FROM usuarios WHERE email = ? AND ativo = TRUE");
-            $stmt->execute([$email]);
-            $user = $stmt->fetch();
-            
-            if ($user && password_verify($senha, $user['senha'])) {
-                login($user);
-                redirect('dashboard.php');
-            } else {
-                $error = 'Email ou senha incorretos.';
-            }
-        } catch (Exception $e) {
-            $error = 'Erro ao processar login. Tente novamente.';
-        }
-    }
-}
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -41,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Premium Barber</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="auth-page">
