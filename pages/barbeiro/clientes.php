@@ -12,6 +12,7 @@ $stats = [
     'total_clientes' => 0,
     'clientes_ativos' => 0,
     'clientes_novos' => 0,
+    'total_agendamentos' => 0,
 ];
 
 try {
@@ -26,6 +27,10 @@ try {
     // Clientes novos
     $stmt = $db->query("SELECT COUNT(*) as total FROM usuarios WHERE tipo = 'cliente' AND YEAR(data_cadastro) = YEAR(CURDATE()) AND MONTH(data_cadastro) = MONTH(CURDATE())");
     $stats['clientes_novos'] = $stmt->fetch()['total'];
+
+    // Total de agendamentos
+    $stmt = $db->query("SELECT COUNT(*) as total FROM agendamentos");
+    $stats['total_agendamentos'] = $stmt->fetch()['total'];
     
 } catch (Exception $e) {
     // Silencioso para evitar erros em produção
@@ -151,7 +156,7 @@ try {
                                         <td>' . $cliente['email'] . '</td>
                                         <td>' . $cliente['telefone'] . '</td>
                                         <td>${client.lastVisit}</td>
-                                        <td>${client.totalSpent}</td>
+                                        <td>' . $stats['total_agendamentos'] . '</td>
                                         <td>
                                             <div class="actions-cell">
                                                 <button class="action-btn edit" onclick="openEditModal(${client.id})" aria-label="Editar">
