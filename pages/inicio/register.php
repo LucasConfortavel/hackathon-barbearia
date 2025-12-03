@@ -23,7 +23,6 @@ if (isLoggedIn()) {
         $senha = $_POST['senha'] ?? '';
         $confirmarSenha = $_POST['confirmar_senha'] ?? '';
         
-        // Validações
         if (empty($nome) || empty($email) || empty($telefone) || empty($senha)) {
             $error = 'Por favor, preencha todos os campos obrigatórios.';
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -36,21 +35,18 @@ if (isLoggedIn()) {
             try {
                 $db = getDB();
                 
-                // Verificar se email já existe
                 $stmt = $db->prepare("SELECT id FROM usuarios WHERE email = ?");
                 $stmt->execute([$email]);
                 
                 if ($stmt->fetch()) {
                     $error = 'Este email já está cadastrado.';
                 } else {
-                    // Inserir novo usuário
                     $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
                     $stmt = $db->prepare("INSERT INTO usuarios (nome, email, telefone, senha, tipo) VALUES (?, ?, ?, ?, 'cliente')");
                     $stmt->execute([$nome, $email, $telefone, $senhaHash]);
                     
                     $success = 'Cadastro realizado com sucesso! Redirecionando...';
                     
-                    // Fazer login automático
                     $userId = $db->lastInsertId();
                     $user = [
                         'id' => $userId,
@@ -61,7 +57,6 @@ if (isLoggedIn()) {
                     ];
                     login($user);
                     
-                    // Redirecionar após 2 segundos
                     header("refresh:2;url=../cliente/dashboard_cliente.php");
                 }
             } catch (Exception $e) {
@@ -76,118 +71,184 @@ if (isLoggedIn()) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro - Premium Barber</title>
-    <link rel="stylesheet" href="../../assets/css/style.css">
+    <title>Cadastro - Barbearia Premium</title>
+    <link rel="stylesheet" href="../../assets/css/premium-style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="auth-page">
-    <div class="auth-container">
-        <div class="auth-card">
-            <div class="auth-header">
-                <div class="logo">
-                    <i class="fas fa-cut"></i>
-                    <span>Premium Barber</span>
+<body class="auth-body">
+    <div class="auth-layout">
+        <!-- Left Panel - Register Form -->
+        <div class="auth-panel">
+            <div class="auth-content">
+                <div class="auth-header-minimal">
+                    <div class="brand-mark">
+                        <i class="fas fa-scissors"></i>
+                    </div>
+                    <h1 class="auth-title">Criar Conta</h1>
+                    <p class="auth-subtitle">Preencha seus dados para começar</p>
                 </div>
-                <h1>Criar Conta</h1>
-                <p>Preencha os dados abaixo para começar</p>
+
+                <form method="POST" class="premium-form">
+                    <?php if ($error): ?>
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span><?php echo $error; ?></span>
+                    </div>
+                    <?php endif; ?>
+                    
+                    <?php if ($success): ?>
+                    <div class="success-message">
+                        <i class="fas fa-check-circle"></i>
+                        <span><?php echo $success; ?></span>
+                    </div>
+                    <?php endif; ?>
+
+                    <div class="form-field">
+                        <label class="field-label">Nome Completo</label>
+                        <div class="field-wrapper">
+                            <i class="fas fa-user field-icon"></i>
+                            <input 
+                                type="text" 
+                                name="nome" 
+                                class="field-input" 
+                                placeholder="João Silva" 
+                                required
+                                value="<?php echo htmlspecialchars($nome ?? ''); ?>"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label">Email</label>
+                        <div class="field-wrapper">
+                            <i class="fas fa-envelope field-icon"></i>
+                            <input 
+                                type="email" 
+                                name="email" 
+                                class="field-input" 
+                                placeholder="seu@email.com" 
+                                required
+                                value="<?php echo htmlspecialchars($email ?? ''); ?>"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label">Telefone</label>
+                        <div class="field-wrapper">
+                            <i class="fas fa-phone field-icon"></i>
+                            <input 
+                                type="tel" 
+                                id="telefone"
+                                name="telefone" 
+                                class="field-input" 
+                                placeholder="(67) 99999-9999" 
+                                required
+                                value="<?php echo htmlspecialchars($telefone ?? ''); ?>"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label">Senha</label>
+                        <div class="field-wrapper">
+                            <i class="fas fa-lock field-icon"></i>
+                            <input 
+                                type="password" 
+                                id="senha"
+                                name="senha" 
+                                class="field-input" 
+                                placeholder="••••••••" 
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('senha', 'icon1')">
+                                <i class="fas fa-eye" id="icon1"></i>
+                            </button>
+                        </div>
+                        <span class="field-hint">Mínimo 6 caracteres</span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label">Confirmar Senha</label>
+                        <div class="field-wrapper">
+                            <i class="fas fa-lock field-icon"></i>
+                            <input 
+                                type="password" 
+                                name="confirmar_senha" 
+                                class="field-input" 
+                                placeholder="••••••••" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <label class="custom-checkbox">
+                        <input type="checkbox" name="terms" required>
+                        <span class="checkbox-mark"></span>
+                        <span class="checkbox-label">
+                            Aceito os <a href="#" class="text-link">Termos de Uso</a> e 
+                            <a href="#" class="text-link">Política de Privacidade</a>
+                        </span>
+                    </label>
+
+                    <button type="submit" class="btn-primary-large">
+                        <span>Criar minha conta</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <div class="divider-text">
+                        <span>ou</span>
+                    </div>
+
+                    <p class="switch-auth">
+                        Já possui uma conta? 
+                        <a href="login.php" class="text-link-accent">Fazer login</a>
+                    </p>
+                </form>
             </div>
-
-            <form method="POST" class="auth-form">
-                <?php if ($error): ?>
-                <div class="alert alert-error">
-                    <i class="fas fa-exclamation-circle"></i>
-                    <span><?php echo $error; ?></span>
-                </div>
-                <?php endif; ?>
-                
-                <?php if ($success): ?>
-                <div class="alert alert-success">
-                    <i class="fas fa-check-circle"></i>
-                    <span><?php echo $success; ?></span>
-                </div>
-                <?php endif; ?>
-
-                <div class="form-group">
-                    <label for="nome">Nome Completo</label>
-                    <div class="input-group">
-                        <i class="fas fa-user"></i>
-                        <input type="text" id="nome" name="nome" placeholder="João Silva" required value="<?php echo htmlspecialchars($nome ?? ''); ?>">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <div class="input-group">
-                        <i class="fas fa-envelope"></i>
-                        <input type="email" id="email" name="email" placeholder="seu@email.com" required value="<?php echo htmlspecialchars($email ?? ''); ?>">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="telefone">Telefone</label>
-                    <div class="input-group">
-                        <i class="fas fa-phone"></i>
-                        <input type="tel" id="telefone" name="telefone" placeholder="(67) 99999-9999" required value="<?php echo htmlspecialchars($telefone ?? ''); ?>">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="senha">Senha</label>
-                    <div class="input-group">
-                        <i class="fas fa-lock"></i>
-                        <input type="password" id="senha" name="senha" placeholder="••••••••" required>
-                        <button type="button" class="toggle-password" onclick="togglePassword('senha', 'toggleIcon1')">
-                            <i class="fas fa-eye" id="toggleIcon1"></i>
-                        </button>
-                    </div>
-                    <span class="input-hint">Mínimo 6 caracteres</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="confirmar_senha">Confirmar Senha</label>
-                    <div class="input-group">
-                        <i class="fas fa-lock"></i>
-                        <input type="password" id="confirmar_senha" name="confirmar_senha" placeholder="••••••••" required>
-                    </div>
-                </div>
-
-                <label class="checkbox">
-                    <input type="checkbox" name="terms" required>
-                    <span>Aceito os <a href="#" class="link">Termos de Uso</a> e <a href="#" class="link">Política de Privacidade</a></span>
-                </label>
-
-                <button type="submit" class="btn btn-primary btn-block">
-                    <span>Criar Conta</span>
-                    <i class="fas fa-arrow-right"></i>
-                </button>
-
-                <div class="auth-divider">
-                    <span>ou</span>
-                </div>
-
-                <p class="auth-footer">
-                    Já tem uma conta? 
-                    <a href="login.php" class="link">Entrar</a>
-                </p>
-            </form>
         </div>
 
-        <div class="auth-visual">
-            <div class="visual-content">
-                <h2>Junte-se a milhares de profissionais</h2>
-                <p>Transforme a gestão da sua barbearia com nossa plataforma completa</p>
-                <div class="visual-stats">
-                    <div class="stat">
-                        <span class="stat-number">500+</span>
-                        <span class="stat-label">Barbearias</span>
+        <!-- Right Panel - Visual -->
+        <div class="auth-visual-panel">
+            <div class="visual-overlay"></div>
+            <div class="visual-content-wrapper">
+                <div class="visual-badge">
+                    <i class="fas fa-crown"></i>
+                    <span>Plataforma Profissional</span>
+                </div>
+                <h2 class="visual-headline">Milhares de profissionais confiam</h2>
+                <p class="visual-description">Sistema completo usado pelas melhores barbearias do país</p>
+                
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Barbearias</div>
                     </div>
-                    <div class="stat">
-                        <span class="stat-number">10k+</span>
-                        <span class="stat-label">Agendamentos/mês</span>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">10k+</div>
+                        <div class="stat-label">Agendamentos/mês</div>
                     </div>
-                    <div class="stat">
-                        <span class="stat-number">4.9</span>
-                        <span class="stat-label">Avaliação</span>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.9</div>
+                        <div class="stat-label">Avaliação média</div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Revolucionou completamente a gestão da minha barbearia. Recomendo!"</p>
+                    <div class="testimonial-author">
+                        <strong>Carlos Silva</strong>
+                        <span>Barbearia Moderna - SP</span>
                     </div>
                 </div>
             </div>
