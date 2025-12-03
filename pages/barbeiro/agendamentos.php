@@ -28,6 +28,9 @@ $db = getDB();
     <main class="main-content">
         <?php include '../../includes/topbar.php'; ?>
 
+        <div class="content">
+
+        
         <!-- Stats Cards -->
         <section class="stats-grid">
             <div class="stat-card">
@@ -115,6 +118,7 @@ $db = getDB();
                     <!-- Appointments will be generated here -->
                 </div>
             </section>
+            </div>
         </div>
     </main>
 
