@@ -23,7 +23,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         </div>
     </nav>
     
-    <div class="sidebar-footer">    
+    <div class="sidebar-footer">
         <div class="user-profile">
             <div class="user-avatar">
                 <?php echo strtoupper(substr($user['nome'], 0, 2)); ?>
