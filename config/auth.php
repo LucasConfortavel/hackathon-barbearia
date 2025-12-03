@@ -69,7 +69,7 @@ function checkSessionTimeout() {
 // Proteger página (requer login)
 function requireLogin() {
     if (!isLoggedIn()) {
-        redirect('login.php');
+        header('location:login.php');
     }
     checkSessionTimeout();
 }
@@ -78,7 +78,7 @@ function requireLogin() {
 function requireAdmin() {
     requireLogin();
     if (!isAdmin()) {
-        redirect('dashboard.php');
+        header('location:dashboard.php');
     }
 }
 
