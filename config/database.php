@@ -5,10 +5,10 @@
  */
 
 // Configurações do Banco de Dados
-define('DB_HOST', 'localhost');
+define('DB_HOST', '10.78.0.198');
 define('DB_NAME', 'premium_barber');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_USER', 'user');
+define('DB_PASS', '321');
 define('DB_CHARSET', 'utf8mb4');
 
 // Configurações da Aplicação
