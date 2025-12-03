@@ -1,5 +1,56 @@
 <?php
+require_once '../../config/database.php';
+require_once '../../config/auth.php';
 
+$error = '';
+
+print_r($_SESSION);
+
+if (isLoggedIn()) {
+    if($_SESSION['user_tipo'] == "admin"){
+        redirect('../adm/dashboard_adm.php');
+    }
+    elseif($_SESSION['user_tipo'] == "cliente"){
+        redirect('../cliente/dashboard_cliente.php');
+    }
+    elseif($_SESSION['user_tipo'] == "barbeiro"){
+        redirect('../barbeiro/dashboard_barber.php');
+    }
+}else{
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $email = sanitize($_POST['email'] ?? '');
+        $senha = $_POST['senha'] ?? '';
+        
+        if (empty($email) || empty($senha)) {
+            $error = 'Por favor, preencha todos os campos.';
+        }else{
+            try {
+                $db = getDB();
+                $stmt = $db->prepare("SELECT * FROM usuarios WHERE email = ? AND ativo = TRUE");
+                $stmt->execute([$email]);
+                $user = $stmt->fetch();
+                
+                if ($user && password_verify($senha, $user['senha'])) {
+                    login($user);
+
+                    if($user['tipo'] == "admin"){
+                        redirect('../adm/dashboard_adm.php');
+                    }
+                    elseif($user['tipo'] == "cliente"){
+                        redirect('../cliente/dashboard_cliente.php');
+                    }
+                    elseif($user['tipo'] == "barbeiro"){
+                        redirect('../barbeiro/dashboard_barber.php');
+                    }
+                } else {
+                    $error = 'Email ou senha incorretos.';
+                }
+            } catch (Exception $e) {
+                $error = 'Erro ao processar login. Tente novamente.';
+            }
+        }
+    }
+}
 
 ?>
 <!DOCTYPE html>

@@ -1,64 +1,72 @@
 <?php
-require_once 'config/database.php';
-require_once 'config/auth.php';
+require_once '../../config/database.php';
+require_once '../../config/auth.php';
 
 if (isLoggedIn()) {
-    redirect('dashboard.php');
-}
+    if($_SESSION['user_tipo'] == "admin"){
+        redirect('../adm/dashboard_adm.php');
+    }
+    elseif($_SESSION['user_tipo'] == "cliente"){
+        redirect('../cliente/dashboard_cliente.php');
+    }
+    elseif($_SESSION['user_tipo'] == "barbeiro"){
+        redirect('../barbeiro/dashboard_barber.php');
+    }
+}else{
+    $error = '';
+    $success = '';
 
-$error = '';
-$success = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nome = sanitize($_POST['nome'] ?? '');
-    $email = sanitize($_POST['email'] ?? '');
-    $telefone = sanitize($_POST['telefone'] ?? '');
-    $senha = $_POST['senha'] ?? '';
-    $confirmarSenha = $_POST['confirmar_senha'] ?? '';
-    
-    // Validações
-    if (empty($nome) || empty($email) || empty($telefone) || empty($senha)) {
-        $error = 'Por favor, preencha todos os campos obrigatórios.';
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $error = 'Email inválido.';
-    } elseif (strlen($senha) < 6) {
-        $error = 'A senha deve ter no mínimo 6 caracteres.';
-    } elseif ($senha !== $confirmarSenha) {
-        $error = 'As senhas não coincidem.';
-    } else {
-        try {
-            $db = getDB();
-            
-            // Verificar se email já existe
-            $stmt = $db->prepare("SELECT id FROM usuarios WHERE email = ?");
-            $stmt->execute([$email]);
-            
-            if ($stmt->fetch()) {
-                $error = 'Este email já está cadastrado.';
-            } else {
-                // Inserir novo usuário
-                $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
-                $stmt = $db->prepare("INSERT INTO usuarios (nome, email, telefone, senha, tipo) VALUES (?, ?, ?, ?, 'cliente')");
-                $stmt->execute([$nome, $email, $telefone, $senhaHash]);
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $nome = sanitize($_POST['nome'] ?? '');
+        $email = sanitize($_POST['email'] ?? '');
+        $telefone = sanitize($_POST['telefone'] ?? '');
+        $senha = $_POST['senha'] ?? '';
+        $confirmarSenha = $_POST['confirmar_senha'] ?? '';
+        
+        // Validações
+        if (empty($nome) || empty($email) || empty($telefone) || empty($senha)) {
+            $error = 'Por favor, preencha todos os campos obrigatórios.';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $error = 'Email inválido.';
+        } elseif (strlen($senha) < 6) {
+            $error = 'A senha deve ter no mínimo 6 caracteres.';
+        } elseif ($senha !== $confirmarSenha) {
+            $error = 'As senhas não coincidem.';
+        } else {
+            try {
+                $db = getDB();
                 
-                $success = 'Cadastro realizado com sucesso! Redirecionando...';
+                // Verificar se email já existe
+                $stmt = $db->prepare("SELECT id FROM usuarios WHERE email = ?");
+                $stmt->execute([$email]);
                 
-                // Fazer login automático
-                $userId = $db->lastInsertId();
-                $user = [
-                    'id' => $userId,
-                    'nome' => $nome,
-                    'email' => $email,
-                    'tipo' => 'cliente',
-                    'foto' => ''
-                ];
-                login($user);
-                
-                // Redirecionar após 2 segundos
-                header("refresh:2;url=dashboard.php");
+                if ($stmt->fetch()) {
+                    $error = 'Este email já está cadastrado.';
+                } else {
+                    // Inserir novo usuário
+                    $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
+                    $stmt = $db->prepare("INSERT INTO usuarios (nome, email, telefone, senha, tipo) VALUES (?, ?, ?, ?, 'cliente')");
+                    $stmt->execute([$nome, $email, $telefone, $senhaHash]);
+                    
+                    $success = 'Cadastro realizado com sucesso! Redirecionando...';
+                    
+                    // Fazer login automático
+                    $userId = $db->lastInsertId();
+                    $user = [
+                        'id' => $userId,
+                        'nome' => $nome,
+                        'email' => $email,
+                        'tipo' => 'cliente',
+                        'foto' => ''
+                    ];
+                    login($user);
+                    
+                    // Redirecionar após 2 segundos
+                    header("refresh:2;url=../cliente/dashboard_cliente.php");
+                }
+            } catch (Exception $e) {
+                $error = 'Erro ao processar cadastro. Tente novamente.';
             }
-        } catch (Exception $e) {
-            $error = 'Erro ao processar cadastro. Tente novamente.';
         }
     }
 }
@@ -69,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro - Premium Barber</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="auth-page">

@@ -1,6 +1,6 @@
 <?php
-require_once 'config/database.php';
-require_once 'config/auth.php';
+require_once '../../config/database.php';
+require_once '../../config/auth.php';
 
 requireLogin();
 
@@ -58,15 +58,15 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Premium Barber</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <div class="dashboard">
-        <?php include 'includes/sidebar.php'; ?>
+        <?php include '../../includes/sidebar_barber.php'; ?>
         
         <div class="main-content">
-            <?php include 'includes/topbar.php'; ?>
+            <?php include '../../includes/topbar.php'; ?>
             
             <div class="content">
                 <!-- Stats Grid -->
@@ -218,6 +218,6 @@ try {
         </div>
     </div>
     
-    <script src="assets/js/main.js"></script>
+    <script src="../../assets/js/main.js"></script>
 </body>
 </html>
