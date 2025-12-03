@@ -4,8 +4,6 @@ require_once '../../config/auth.php';
 
 $error = '';
 
-print_r($_SESSION);
-
 if (isLoggedIn()) {
     if($_SESSION['user_tipo'] == "admin"){
         redirect('../adm/dashboard_adm.php');

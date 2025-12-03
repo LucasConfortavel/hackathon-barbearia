@@ -93,12 +93,6 @@ body {
   border-top: 1px solid #2a2a2a;
 }
 
-.user-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .user-avatar {
   width: 40px;
   height: 40px;
@@ -157,14 +151,6 @@ body {
   background: #e5e5e5;
   border-radius: 2px;
   transition: all 0.3s;
-}
-
-/* Main Content */
-.main-content {
-  margin-left: 260px;
-  min-height: 100vh;
-  padding: 32px;
-  transition: margin-left 0.3s ease;
 }
 
 /* Header */
@@ -1188,7 +1174,6 @@ body {
 /* ====== CARD PRINCIPAL ====== */
 /* === CARD PRINCIPAL DA LISTA === */
 .appointments-list-card {
-    background: #252525;
     border-radius: 18px;
     padding: 25px;
     border: 1px solid #3a3a3a;

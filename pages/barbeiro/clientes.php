@@ -27,10 +27,6 @@ try {
     // Clientes novos
     $stmt = $db->query("SELECT COUNT(*) as total FROM usuarios WHERE tipo = 'cliente' AND YEAR(data_cadastro) = YEAR(CURDATE()) AND MONTH(data_cadastro) = MONTH(CURDATE())");
     $stats['clientes_novos'] = $stmt->fetch()['total'];
-
-    // Total de agendamentos
-    $stmt = $db->query("SELECT COUNT(*) as total FROM agendamentos");
-    $stats['total_agendamentos'] = $stmt->fetch()['total'];
     
 } catch (Exception $e) {
     // Silencioso para evitar erros em produção
@@ -50,139 +46,158 @@ try {
 </head>
 <body>
 
-    <!-- Main Content -->
     <?php include '../../includes/sidebar_barber.php'; ?>
- 
+        
+    <!-- Main Content -->
     <main class="main-content">
         <?php include '../../includes/topbar.php'; ?>
 
-        <!-- Stats Cards -->
-        <section class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                        <circle cx="9" cy="7" r="4"/>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                    </svg>
-                </div>
-                <div class="stat-content">
-                    <div class="stat-label">Total de Clientes</div>
-                    <div class="stat-value"><?php echo number_format($stats['total_clientes']); ?></div>
-                </div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                        <circle cx="8.5" cy="7" r="4"/>
-                        <polyline points="17 11 19 13 23 9"/>
-                    </svg>
-                </div>
-                <div class="stat-content">
-                    <div class="stat-label">Clientes Ativos</div>
-                    <div class="stat-value"><?php echo number_format($stats['clientes_ativos']); ?></div>
-                </div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                        <circle cx="8.5" cy="7" r="4"/>
-                        <line x1="20" y1="8" x2="20" y2="14"/>
-                        <line x1="23" y1="11" x2="17" y2="11"/>
-                    </svg>
-                </div>
-                <div class="stat-content">
-                    <div class="stat-label">Novos Este Mês</div>
-                    <div class="stat-value"><?php echo number_format($stats['clientes_novos']); ?></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Clients Table Section -->
-        <section class="table-section">
-            <div class="section-header">
-                <h2>Lista de Clientes</h2>
-                <div class="section-actions">
-                    <form method="GET" class="search-box">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <circle cx="11" cy="11" r="8"/>
-                            <path d="m21 21-4.35-4.35"/>
+        <div class="content">
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                         </svg>
-                        <?php if(isset($_GET["pesquisa"])){
-                            echo' <input type"text" name="pesquisa" value="'. $_GET["pesquisa"]  .'" placeholder="Buscar clientes...">';
-                        }else{
-                            echo' <input type="text" name="pesquisa" placeholder="Buscar clientes...">';
-                        }?>
-                    </form>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total de Clientes</div>
+                        <div class="stat-value"><?php echo number_format($stats['total_clientes']); ?></div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="table-container">
-                <table class="clients-table">
-                    <thead>
-                        <tr>
-                            <th>Cliente</th>
-                            <th>Email</th>
-                            <th>Telefone</th>
-                            <th>Último Atendimento</th>
-                            <th>Total Agendamentos</th>
-                            <th class="text-right">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php
-                        if(isset($_GET["pesquisa"])){
-                            $stmt = $db->query("SELECT * FROM usuarios WHERE tipo = 'cliente' AND nome LIKE '%" . $_GET["pesquisa"] . "%';");
-                        }else{
-                            $stmt = $db->query("SELECT * FROM usuarios WHERE tipo = 'cliente'");
-                        }
-                        $clientes = $stmt->fetchAll();
-                            foreach($clientes as $cliente){
-                                echo'
-                                    <tr>
-                                        <td>
-                                            <div class="client-info">
-                                                <div class="client-avatar">' . $cliente['nome'][0],$cliente['nome'][1] . '</div>
-                                                <div class="client-details">
-                                                    <div class="client-name">' . $cliente['nome'] . '</div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>' . $cliente['email'] . '</td>
-                                        <td>' . $cliente['telefone'] . '</td>
-                                        <td>${client.lastVisit}</td>
-                                        <td>' . $stats['total_agendamentos'] . '</td>
-                                        <td>
-                                            <div class="actions-cell">
-                                                <button class="action-btn edit" onclick="openEditModal(${client.id})" aria-label="Editar">
-                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                                                    </svg>
-                                                </button>
-                                                <button class="action-btn delete" onclick="openDeleteModal(${client.id})" aria-label="Excluir">
-                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                                        <polyline points="3 6 5 6 21 6"/>
-                                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>';
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                            <polyline points="17 11 19 13 23 9"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Clientes Ativos</div>
+                        <div class="stat-value"><?php echo number_format($stats['clientes_ativos']); ?></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                            <line x1="20" y1="8" x2="20" y2="14"/>
+                            <line x1="23" y1="11" x2="17" y2="11"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Novos Este Mês</div>
+                        <div class="stat-value"><?php echo number_format($stats['clientes_novos']); ?></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clients Table Section -->
+            <section class="table-section">
+                <div class="section-header">
+                    <h2>Lista de Clientes</h2>
+                    <div class="section-actions">
+                        <form method="GET" class="search-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                            <?php if(isset($_GET["pesquisa"])){
+                                echo' <input type"text" name="pesquisa" value="'. $_GET["pesquisa"]  .'" placeholder="Buscar clientes...">';
+                            }else{
+                                echo' <input type="text" name="pesquisa" placeholder="Buscar clientes...">';
+                            }?>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="clients-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Email</th>
+                                <th>Telefone</th>
+                                <th>Último Atendimento</th>
+                                <th>Total Agendamentos</th>
+                                <th class="text-right">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            if(isset($_GET["pesquisa"])){
+                                $stmt = $db->query("SELECT * FROM usuarios WHERE tipo = 'cliente' AND nome LIKE '%" . $_GET["pesquisa"] . "%';");
+                            }else{
+                                $stmt = $db->query("SELECT * FROM usuarios WHERE tipo = 'cliente'");
                             }
-                        
-                        ?>
+                            $clientes = $stmt->fetchAll();
+                                foreach($clientes as $cliente){
+                                    try {
+                                        // Total de agendamentos
+                                        $stmt = $db->query("SELECT COUNT(*) as total FROM agendamentos WHERE cliente_id = " . $cliente['id']);
+                                        $stats['total_agendamentos'] = $stmt->fetch()['total'];
+
+                                        // Ultimo atendimento
+                                        $stmt = $db->query('select data_cadastro from agendamentos WHERE cliente_id = ' . $cliente['id'] . ' order by data_cadastro desc LIMIT 1');
+                                        $row = $stmt->fetch();
+                                        if($row){
+                                            $ultimo_atendimento = $row['data_cadastro'];
+                                        }else{
+                                            $ultimo_atendimento = "este cliente nao adquiriu um servico";
+                                        }
+                                    } catch (Exception $e) {
+                                        // Silencioso para evitar erros em produção
+                                    }
+                                
+                                    echo'
+                                        <tr>
+                                            <td>
+                                                <div class="client-info">
+                                                    <div class="client-avatar">' . $cliente['nome'][0],$cliente['nome'][1] . '</div>
+                                                    <div class="client-details">
+                                                        <div class="client-name">' . $cliente['nome'] . '</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>' . $cliente['email'] . '</td>
+                                            <td>' . $cliente['telefone'] . '</td>
+                                            <td>' . $ultimo_atendimento . '</td>
+                                            <td>' . $stats['total_agendamentos'] . '</td>
+                                            <td>
+                                                <div class="actions-cell">
+                                                    <button class="action-btn edit" onclick="openEditModal(${client.id})" aria-label="Editar">
+                                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                                        </svg>
+                                                    </button>
+                                                    <button class="action-btn delete" onclick="openDeleteModal(${client.id})" aria-label="Excluir">
+                                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                            <polyline points="3 6 5 6 21 6"/>
+                                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>';
+                                }
+                            
+                            ?>
 
 
-                    </tbody>
-                </table>
-            </div>
-        </section>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
     </main>
 
     <!-- Edit Modal -->

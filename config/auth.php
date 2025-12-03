@@ -69,7 +69,7 @@ function checkSessionTimeout() {
 // Proteger página (requer login)
 function requireLogin() {
     if (!isLoggedIn()) {
-        header('location:login.php');
+        header('location:../inicio/login.php');
     }
     checkSessionTimeout();
 }
