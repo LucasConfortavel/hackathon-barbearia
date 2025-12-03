@@ -1174,3 +1174,170 @@ body {
   border-color: #3a3a3a;
   transform: translateX(4px);
 }
+
+/* ====== APPOINTMENTS LAYOUT ====== */
+.appointments-layout {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 24px;
+  margin-top: 32px;
+  align-items: start;
+}
+
+
+/* ====== CARD PRINCIPAL ====== */
+/* === CARD PRINCIPAL DA LISTA === */
+.appointments-list-card {
+    background: #252525;
+    border-radius: 18px;
+    padding: 25px;
+    border: 1px solid #3a3a3a;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+
+/* Título e botão */
+.appointments-list-card .section-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.appointments-list-card .btn-primary {
+    background: #2563EB;
+    color: #fff;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.appointments-list-card .btn-primary:hover {
+    background: #1D4ED8;
+}
+
+/* === LISTA DE AGENDAMENTOS === */
+.appointments-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* === CADA CARD DE AGENDAMENTO === */
+  .appointment-item {
+      background: #2d2d2d;
+      border: 1px solid #3f3f3f;
+      padding: 18px;
+      border-radius: 14px;
+      transition: .25s ease;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+  }
+
+/* Efeito hover */
+.appointment-item:hover {
+    background: #353535;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.4);
+}
+
+/* Área de texto */
+.appointment-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    width: 100%;
+}
+
+.appointment-main-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.appointment-client {
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.appointment-client::before {
+    content: "👤";
+    font-size: 18px;
+}
+
+.appointment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    color: #cfcfcf;
+}
+
+.appointment-details .service {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.appointment-details .service::before {
+    content: "💈";
+    font-size: 15px;
+}
+
+.appointment-details .date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.appointment-details .date::before {
+    content: "📅";
+    font-size: 15px;
+}
+
+.appointment-details .time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.appointment-details .time::before {
+    content: "⏰";
+    font-size: 15px;
+}
+
+/* STATUS DO AGENDAMENTO */
+.appointment-status {
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Confirmado */
+.status-confirmado {
+    background: #119b4b;
+    color: white;
+}
+
+/* Pendente */
+.status-pendente {
+    background: #ff9800;
+    color: white;
+}
+
+/* Cancelado */
+.status-cancelado {
+    background: #d32f2f;
+    color: white;
+}
+
+
