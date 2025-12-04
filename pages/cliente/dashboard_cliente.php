@@ -70,9 +70,6 @@ try {
             
             <div class="content">
                 <!-- Stats Grid -->
-<<<<<<< Updated upstream
-
-=======
                 <div class="stats-grid">
                     
                     <div class="stat-card_dashboard">
@@ -86,7 +83,6 @@ try {
                     </div>
                     
                 </div>
->>>>>>> Stashed changes
                 
                 <!-- Quick Actions -->
                 <h2 class="section-title">Ações Rápidas</h2>
