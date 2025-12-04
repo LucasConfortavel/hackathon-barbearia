@@ -45,6 +45,9 @@ try {
     <main class="main-content">
         <?php include '../../includes/topbar.php'; ?>
 
+        <div class="content">
+
+        
         <!-- Stats Cards -->
         <div class="content">
             <section class="stats-grid">
