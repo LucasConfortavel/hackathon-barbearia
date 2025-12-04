@@ -4,8 +4,6 @@ require_once '../../config/auth.php';
 
 $error = '';
 
-print_r($_SESSION);
-
 if (isLoggedIn()) {
     if($_SESSION['user_tipo'] == "admin"){
         redirect('../adm/dashboard_adm.php');
@@ -58,7 +56,7 @@ if (isLoggedIn()) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Premium Barber</title>
+    <title>Login - BarberHub</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -68,7 +66,7 @@ if (isLoggedIn()) {
             <div class="auth-header">
                 <div class="logo">
                     <i class="fas fa-cut"></i>
-                    <span>Premium Barber</span>
+                    <span>BarberHub</span>
                 </div>
                 <h1>Bem-vindo de volta</h1>
                 <p>Entre com suas credenciais para acessar o sistema</p>
