@@ -70,7 +70,23 @@ try {
             
             <div class="content">
                 <!-- Stats Grid -->
+<<<<<<< Updated upstream
 
+=======
+                <div class="stats-grid">
+                    
+                    <div class="stat-card_dashboard">
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Agendamentos Hoje</span>
+                            <div class="stat-card-icon success">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value"><?php echo number_format($stats['agendamentos_hoje']); ?></div>
+                    </div>
+                    
+                </div>
+>>>>>>> Stashed changes
                 
                 <!-- Quick Actions -->
                 <h2 class="section-title">Ações Rápidas</h2>
@@ -84,38 +100,6 @@ try {
                             <div class="quick-action-description">Criar novo agendamento</div>
                         </div>
                     </a>
-                    
-                    <?php if (isAdmin()): ?>
-                    <a href="clientes.php" class="quick-action">
-                        <div class="quick-action-icon">
-                            <i class="fas fa-user-plus"></i>
-                        </div>
-                        <div class="quick-action-text">
-                            <div class="quick-action-title">Gerenciar Clientes</div>
-                            <div class="quick-action-description">Ver todos os clientes</div>
-                        </div>
-                    </a>
-                    
-                    <a href="barbeiros.php" class="quick-action">
-                        <div class="quick-action-icon">
-                            <i class="fas fa-user-tie"></i>
-                        </div>
-                        <div class="quick-action-text">
-                            <div class="quick-action-title">Gerenciar Barbeiros</div>
-                            <div class="quick-action-description">Ver equipe</div>
-                        </div>
-                    </a>
-                    
-                    <a href="servicos.php" class="quick-action">
-                        <div class="quick-action-icon">
-                            <i class="fas fa-cut"></i>
-                        </div>
-                        <div class="quick-action-text">
-                            <div class="quick-action-title">Gerenciar Serviços</div>
-                            <div class="quick-action-description">Editar serviços</div>
-                        </div>
-                    </a>
-                    <?php endif; ?>
                 </div>
                 
                 <!-- Próximos Agendamentos -->

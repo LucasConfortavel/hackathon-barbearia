@@ -70,7 +70,7 @@ try {
         <div class="content">
             <!-- Stats Grid -->
             <div class="stats-grid">
-                <div class="stat-card">
+                <div class="stat-card_dashboard">
                     <div class="stat-card-header">
                         <span class="stat-card-title">Total de Agendamentos</span>
                         <div class="stat-card-icon primary">
@@ -80,7 +80,7 @@ try {
                     <div class="stat-card-value"><?php echo number_format($stats['total_agendamentos']); ?></div>
                 </div>
                 
-                <div class="stat-card">
+                <div class="stat-card_dashboard">
                     <div class="stat-card-header">
                         <span class="stat-card-title">Agendamentos Hoje</span>
                         <div class="stat-card-icon success">
@@ -90,7 +90,7 @@ try {
                     <div class="stat-card-value"><?php echo number_format($stats['agendamentos_hoje']); ?></div>
                 </div>
                 
-                <div class="stat-card">
+                <div class="stat-card_dashboard">
                     <div class="stat-card-header">
                         <span class="stat-card-title">Clientes Ativos</span>
                         <div class="stat-card-icon info">
@@ -100,7 +100,7 @@ try {
                     <div class="stat-card-value"><?php echo number_format($stats['clientes_ativos']); ?></div>
                 </div>
                 
-                <div class="stat-card">
+                <div class="stat-card_dashboard">
                     <div class="stat-card-header">
                         <span class="stat-card-title">Receita do Mês</span>
                         <div class="stat-card-icon success">
