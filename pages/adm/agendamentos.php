@@ -26,42 +26,42 @@ try {
     // Silencioso para evitar erros em produção
 }
 
-
-try {
-
-    $cliente_id = 1;
-    $barbeiro_id = 2;
-    $servico_id = 3;
-    $data_agendamento = '2025-12-10';
-    $hora_inicio = '14:00:00';
-    $hora_fim = '14:30:00';
-    $status = 'pendente';
-    $valor = 45.00;
-    $observacoes = 'Cliente pediu degradê baixo';
-
-    // Query preparada para inserir o agendamento
-    $stmt = $db->prepare("INSERT INTO agendamentos 
-        (cliente_id, barbeiro_id, servico_id, data_agendamento, hora_inicio, hora_fim, status, valor, observacoes)
-        VALUES (:cliente_id, :barbeiro_id, :servico_id, :data_agendamento, :hora_inicio, :hora_fim, :status, :valor, :observacoes)");
-
-    // Bind dos parâmetros
-    $stmt->bindParam(':cliente_id', $cliente_id, PDO::PARAM_INT);
-    $stmt->bindParam(':barbeiro_id', $barbeiro_id, PDO::PARAM_INT);
-    $stmt->bindParam(':servico_id', $servico_id, PDO::PARAM_INT);
-    $stmt->bindParam(':data_agendamento', $data_agendamento, PDO::PARAM_STR);
-    $stmt->bindParam(':hora_inicio', $hora_inicio, PDO::PARAM_STR);
-    $stmt->bindParam(':hora_fim', $hora_fim, PDO::PARAM_STR);
-    $stmt->bindParam(':status', $status, PDO::PARAM_STR);
-    $stmt->bindParam(':valor', $valor);
-    $stmt->bindParam(':observacoes', $observacoes, PDO::PARAM_STR);
-
-    // Executa o insert
-    $stmt->execute();
-
-    echo "Agendamento cadastrado com sucesso!";
-
-} catch (PDOException $e) {
-    echo "Erro ao cadastrar agendamento: " . $e->getMessage();
+if(isset($_POST['cadastrar_agendamento'])){
+    try {
+    
+        $cliente_id = $_POST['id_cliente'];
+        $barbeiro_id = $_POST['id_barbeiro'];
+        $servico_id = $_POST['id_servico'];
+        $data_agendamento =  $_POST['data'];
+        $hora_inicio =  $_POST['hora'];
+        $hora_fim = '14:30:00';
+        $status = 'pendente';
+        $valor = 45.00;
+        $observacoes = $_POST['observacao'];
+    
+        // Query preparada para inserir o agendamento
+        $stmt = $db->prepare("INSERT INTO agendamentos 
+            (cliente_id, barbeiro_id, servico_id, data_agendamento, hora_inicio, hora_fim, status, valor, observacoes)
+            VALUES (:cliente_id, :barbeiro_id, :servico_id, :data_agendamento, :hora_inicio, :hora_fim, :status, :valor, :observacoes)");
+    
+        // Bind dos parâmetros
+        $stmt->bindParam(':cliente_id', $cliente_id, PDO::PARAM_INT);
+        $stmt->bindParam(':barbeiro_id', $barbeiro_id, PDO::PARAM_INT);
+        $stmt->bindParam(':servico_id', $servico_id, PDO::PARAM_INT);
+        $stmt->bindParam(':data_agendamento', $data_agendamento, PDO::PARAM_STR);
+        $stmt->bindParam(':hora_inicio', $hora_inicio, PDO::PARAM_STR);
+        $stmt->bindParam(':hora_fim', $hora_fim, PDO::PARAM_STR);
+        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $stmt->bindParam(':valor', $valor);
+        $stmt->bindParam(':observacoes', $observacoes, PDO::PARAM_STR);
+    
+        // Executa o insert
+        $stmt->execute();
+        header("Location: " . $_SERVER['PHP_SELF']);
+    
+    } catch (PDOException $e) {
+        // Silencioso para evitar erros em produção
+    }
 }
 
 
@@ -160,6 +160,13 @@ try {
                                                 <div class="appointment-client">' . $agendado['cliente_nome'] . '</div>
                                                 <div class="appointment-service">' . $agendado['servico_nome'] . '</div>
                                             </div>
+                                            
+                                            <div class="appointment-meta">
+                                                <div class="appointment-client">' . $agendado['barbeiro_nome'] . '</div>
+                                                <div class="appointment-service">' . $agendado['observacoes'] . '</div>
+                                            </div>
+                                                
+
                                             <div class="appointment-meta">
                                                 <div class="appointment-duration">
                                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -198,6 +205,14 @@ try {
     </main>
 
     <!-- New/Edit Appointment Modal -->
+     <?php
+        $stmt = $db->query("SELECT * FROM usuarios WHERE tipo = 'cliente'");
+        $clientes = $stmt->fetchAll();
+        $stmt = $db->query("SELECT * FROM usuarios WHERE tipo = 'barbeiro'");
+        $barbeiros = $stmt->fetchAll();
+        $stmt = $db->query("SELECT * FROM servicos");
+        $servicos = $stmt->fetchAll();
+     ?>
     <div class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -209,39 +224,53 @@ try {
                     </svg>
                 </button>
             </div>
-            <form id="appointmentForm">
+            <form method="POST"id="appointmentForm">
                 <input type="hidden">
                 <div class="form-group">
-                    <label for="appointmentClient">Cliente</label>
-                    <select id="appointmentClient" required>
-                        <option value="">Selecione um cliente</option>
+                    <label>Cliente</label>
+                    <select name="id_cliente" required>
+                        <?php
+                            foreach($clientes as $cliente){
+                                echo'<option value="'. $cliente['id'] .'">'. $cliente['nome'] .'</option>';
+                            }
+                        ?>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="appointmentService">Serviço</label>
-                    <select id="appointmentService" required>
-                        <option value="">Selecione um serviço</option>
-                        <option value="Corte de Cabelo">Corte de Cabelo</option>
-                        <option value="Barba">Barba</option>
-                        <option value="Corte + Barba">Corte + Barba</option>
-                        <option value="Pigmentação">Pigmentação</option>
+                    <label>Serviço</label>
+                    <select name="id_servico" required>
+                        <?php
+                            foreach($servicos as $servico){
+                                echo'<option value="'. $servico['id'] .'">'. $servico['nome'] .'</option>';
+                            }
+                        ?>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Barbeiro</label>
+                    <select name="id_barbeiro" required>
+                        <?php
+                            foreach($barbeiros as $barbeiro){
+                                echo'<option value="'. $barbeiro['id'] .'">'. $barbeiro['nome'] .'</option>';
+                            }
+                        ?>
                     </select>
                 </div>
                 <div class="form-group">
                     <label for="appointmentDate">Data</label>
-                    <input type="date" id="appointmentDate" required>
+                    <input type="date" name="data" id="appointmentDate" required>
                 </div>
                 <div class="form-group">
                     <label for="appointmentTime">Horário</label>
-                    <input type="time" id="appointmentTime" required>
+                    <input type="time" name="hora" id="appointmentTime" required>
                 </div>
                 <div class="form-group">
                     <label for="appointmentNotes">Observações</label>
-                    <input type="text" placeholder="Observações adicionais...">
+                    <input type="text" name="observacao" placeholder="Observações adicionais...">
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" onclick="FecharModal()">Cancelar</button>
-                    <button type="submit" class="btn-primary">Salvar Agendamento</button>
+                    <button type="submit" name="cadastrar_agendamento" class="btn-primary">Salvar Agendamento</button>
                 </div>
             </form>
         </div>
@@ -265,7 +294,7 @@ try {
             </div>
             <form method="POST" class="modal-footer">
                 <button type="button" class="btn-secondary" onclick="FecharModal(1)">Voltar</button>
-                <button type="button" name="deletar_agendamento" class="btn-danger">Cancelar Agendamento</button>
+                <button type="submit" name="deletar_agendamento" class="btn-danger">Cancelar Agendamento</button>
             </form>
         </div>
     </div>
@@ -278,9 +307,9 @@ try {
 if(isset($_GET["deletar"])){
         echo"<script>AbrirModal(1)</script>";
         if(isset($_POST["deletar_agendamento"])){
-            try {
+                try {
             // Deletar Serviços
-            $stmt = $db->prepare("UPDATE usuarios SET cancelado = 1 WHERE id = :id;");
+            $stmt = $db->prepare("UPDATE agendamentos SET cancelado = 1 WHERE id = :id;");
         
             $stmt->execute([
                 ':id'      => $_GET["deletar"],

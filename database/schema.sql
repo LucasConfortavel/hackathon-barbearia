@@ -39,6 +39,7 @@ CREATE TABLE `agendamentos` (
   `observacoes` text DEFAULT NULL,
   `data_cadastro` timestamp NOT NULL DEFAULT current_timestamp(),
   `data_atualizacao` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `cancelado` tinyint(1) DEFAULT 0,
   PRIMARY KEY (`id`),
   KEY `fk_ag_cliente` (`cliente_id`),
   KEY `fk_ag_barbeiro` (`barbeiro_id`),
@@ -55,7 +56,7 @@ CREATE TABLE `agendamentos` (
 
 LOCK TABLES `agendamentos` WRITE;
 /*!40000 ALTER TABLE `agendamentos` DISABLE KEYS */;
-INSERT INTO `agendamentos` VALUES (11,1,1,2,'2025-12-04','09:00:00','09:30:00','confirmado',35.00,'Primeira visita','2025-12-03 23:05:50','2025-12-03 22:24:31'),(12,2,1,1,'2025-12-04','10:00:00','10:40:00','pendente',45.00,'','2025-12-03 22:05:50','2025-12-03 22:05:50'),(13,3,2,3,'2025-12-05','14:00:00','14:30:00','confirmado',30.00,'Cliente pediu degradê baixo','2025-12-03 22:05:50','2025-12-03 22:05:50'),(14,4,1,4,'2025-12-05','15:00:00','15:50:00','em_andamento',55.00,'','2025-12-03 22:05:50','2025-12-03 22:05:50'),(15,5,3,2,'2025-12-06','11:00:00','11:30:00','pendente',35.00,NULL,'2025-12-03 22:05:50','2025-12-03 22:05:50'),(16,1,2,5,'2025-12-07','13:00:00','13:45:00','confirmado',60.00,'Cliente quer barba navalhada','2025-12-03 22:05:50','2025-12-03 22:05:50'),(17,2,3,1,'2025-12-08','09:30:00','10:10:00','pendente',45.00,'','2025-12-03 22:05:50','2025-12-03 22:05:50'),(18,5,1,6,'2025-12-09','16:00:00','17:00:00','confirmado',70.00,NULL,'2025-12-03 22:05:50','2025-12-03 22:05:50'),(19,4,3,1,'2025-12-10','08:00:00','08:40:00','cancelado',45.00,'Cancelado pelo cliente','2025-12-03 22:05:50','2025-12-03 22:05:50'),(20,3,2,2,'2025-12-11','17:00:00','17:30:00','pendente',35.00,'','2025-12-03 22:05:50','2025-12-03 22:05:50');
+INSERT INTO `agendamentos` VALUES (11,1,1,2,'2025-12-04','09:00:00','09:30:00','confirmado',35.00,'Primeira visita','2025-12-03 23:05:50','2025-12-03 22:24:31',0),(12,2,1,1,'2025-12-04','10:00:00','10:40:00','pendente',45.00,'','2025-12-03 22:05:50','2025-12-03 22:05:50',0),(13,3,2,3,'2025-12-05','14:00:00','14:30:00','confirmado',30.00,'Cliente pediu degradê baixo','2025-12-03 22:05:50','2025-12-03 22:05:50',0),(14,4,1,4,'2025-12-05','15:00:00','15:50:00','em_andamento',55.00,'','2025-12-03 22:05:50','2025-12-03 22:05:50',0),(15,5,3,2,'2025-12-06','11:00:00','11:30:00','pendente',35.00,NULL,'2025-12-03 22:05:50','2025-12-03 22:05:50',0),(16,1,2,5,'2025-12-07','13:00:00','13:45:00','confirmado',60.00,'Cliente quer barba navalhada','2025-12-03 22:05:50','2025-12-03 22:05:50',0),(17,2,3,1,'2025-12-08','09:30:00','10:10:00','pendente',45.00,'','2025-12-03 22:05:50','2025-12-03 22:05:50',0),(18,5,1,6,'2025-12-09','16:00:00','17:00:00','confirmado',70.00,NULL,'2025-12-03 22:05:50','2025-12-03 22:05:50',0),(19,4,3,1,'2025-12-10','08:00:00','08:40:00','cancelado',45.00,'Cancelado pelo cliente','2025-12-03 22:05:50','2025-12-03 22:05:50',0),(20,3,2,2,'2025-12-11','17:00:00','17:30:00','pendente',35.00,'','2025-12-03 22:05:50','2025-12-03 22:05:50',0);
 /*!40000 ALTER TABLE `agendamentos` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -68,7 +69,8 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-12-04  7:43:31
+-- Dump completed on 2025-12-04 13:26:56
+
 
 -- MySQL dump 10.13  Distrib 8.0.41, for Win64 (x86_64)
 --
@@ -105,7 +107,7 @@ CREATE TABLE `servicos` (
   `data_cadastro` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   KEY `idx_ativo` (`ativo`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -114,7 +116,7 @@ CREATE TABLE `servicos` (
 
 LOCK TABLES `servicos` WRITE;
 /*!40000 ALTER TABLE `servicos` DISABLE KEYS */;
-INSERT INTO `servicos` VALUES (1,'Corte Masculino','Corte de cabelo masculino tradicional',35.00,30,NULL,1,'2025-12-02 23:39:22'),(2,'Barba','Aparar e modelar barba',25.00,20,NULL,1,'2025-12-02 23:39:22'),(3,'Corte + Barba','Combo completo de corte e barba',55.00,50,NULL,1,'2025-12-02 23:39:22'),(4,'Sobrancelha','Design e limpeza de sobrancelhas',15.00,15,NULL,1,'2025-12-02 23:39:22'),(5,'Hidratação Capilar','Tratamento de hidratação profunda',45.00,40,NULL,1,'2025-12-02 23:39:22'),(6,'Platinado','Descoloração completa',120.00,120,NULL,1,'2025-12-02 23:39:22');
+INSERT INTO `servicos` VALUES (1,'teste','teste',1.00,1,NULL,1,'2025-12-02 23:39:22'),(2,'Barba','Aparar e modelar barba',25.00,20,NULL,1,'2025-12-02 23:39:22'),(3,'Corte + Barba','Combo completo de corte e barba',55.00,50,NULL,1,'2025-12-02 23:39:22'),(4,'Sobrancelha','Design e limpeza de sobrancelhas',15.00,15,NULL,1,'2025-12-02 23:39:22'),(5,'Hidratação Capilar','Tratamento de hidratação profunda',45.00,40,NULL,1,'2025-12-02 23:39:22'),(6,'Platinado','Descoloração completa',120.00,120,NULL,1,'2025-12-02 23:39:22');
 /*!40000 ALTER TABLE `servicos` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -127,8 +129,7 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-12-04  7:43:31
-
+-- Dump completed on 2025-12-04 13:26:55
 
 
 -- MySQL dump 10.13  Distrib 8.0.41, for Win64 (x86_64)
@@ -170,7 +171,7 @@ CREATE TABLE `usuarios` (
   UNIQUE KEY `email` (`email`),
   KEY `idx_email` (`email`),
   KEY `idx_tipo` (`tipo`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -179,7 +180,7 @@ CREATE TABLE `usuarios` (
 
 LOCK TABLES `usuarios` WRITE;
 /*!40000 ALTER TABLE `usuarios` DISABLE KEYS */;
-INSERT INTO `usuarios` VALUES (1,'Administrador','admin@premiumbarber.com','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','(67) 99999-9999','admin',1,NULL,'2025-12-02 23:39:22','2025-12-02 23:39:22'),(2,'yuri maeda','yurimaedanick019@gmail.com','$2y$10$9dSnc1k9cpwb/BvhvDcST.bo9aeRFaBEfGcinSSeyosZou7210VjW','(67) 99999-7777','admin',1,NULL,'2025-12-03 00:39:59','2025-12-03 16:22:44'),(3,'teste de cliente','cliente@gmail.com','$2y$10$5PO8/DHMVM.dA7GtVzm7/uoGAcqFoSbxX1s4TpYjF8iQ8.8PKFUa2','(67) 99999-7777','cliente',1,NULL,'2025-11-03 15:14:03','2025-12-03 21:54:45'),(4,'cliente2','cliente2@gmail.com','$2y$10$wFA8O9f1ll7XnsqslNXBMumus./vp5HBSY2DDold3pb1BL.YVN9iW','(77) 77777-7777','cliente',1,NULL,'2025-12-03 21:56:26','2025-12-03 21:56:26'),(5,'cliente3','cliente3@gmail.com','$2y$10$nL2upBGu6PsFoaWNplowvunu2thxDCcMBarJ.stq9Tq7kKkcRFlG6','(77) 77777-7777','cliente',1,NULL,'2025-12-03 21:59:07','2025-12-03 21:59:07'),(6,'cliente4','cliente4@gmail.com','$2y$10$7KxmXnmOCKraEIYzkjC3pumf.NRCEkt72AAVATvxCLCUM9RfoyfyG','(77) 77777-7777','cliente',1,NULL,'2025-12-03 21:59:25','2025-12-03 21:59:25'),(7,'cliente5','cliente5@gmail.com','$2y$10$w//De3j1uv92vV1kocswHuJS4ftrhwjik3rmd3HOKrj5IDLz/eQIe','(77) 77777-7777','cliente',1,NULL,'2025-12-03 21:59:50','2025-12-03 21:59:50'),(8,'barbeiro','barbeiro@gmail.com','$2y$10$x6wwJeVmiP.mIXoWCZD5nek/H47rcpmeFD8X1KyUuA6J8nw8tGqV.','(11) 11111-1111','barbeiro',1,NULL,'2025-12-04 02:36:00','2025-12-04 02:37:47'),(9,'barbeiro2','barbeiro2@gmail.com','$2y$10$BbPLAAUatMZxLCZgV6CczeCUx4Q1rrWrVfgpfsf5cWpgcVYOQ3ZD2','(11) 11111-1111','barbeiro',1,NULL,'2025-12-04 02:36:28','2025-12-04 02:37:47'),(10,'barbeiro3','barbeiro3@gmail.com','$2y$10$clNGxaKMSiMxEJwjAwR0XunTZaq1gUUGUE0n11m7bKGoykGH7InaK','(11) 11111-1111','barbeiro',1,NULL,'2025-12-04 02:36:49','2025-12-04 02:37:47'),(11,'barbeiro4','barbeiro4@gmail.com','$2y$10$biQG6X6plGxlMvwK2TaTouEx4Ngsf3tJDohxcGPBew3l1nLEOdvz6','(11) 11111-1111','barbeiro',1,NULL,'2025-12-04 02:37:05','2025-12-04 02:37:47'),(12,'barbeiro5','barbeiro5@gmail.com','$2y$10$NQc86XpVAgBtcxHGPck48.H0puq40MAe3ZlK9SVxFyZ2Gegees736','(11) 11111-1111','barbeiro',1,NULL,'2025-12-04 02:37:20','2025-12-04 02:37:47');
+INSERT INTO `usuarios` VALUES (1,'Administrador','admin@premiumbarber.com','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','(67) 99999-9999','admin',1,NULL,'2025-12-02 23:39:22','2025-12-02 23:39:22'),(2,'yuri maeda','yurimaedanick019@gmail.com','$2y$10$9dSnc1k9cpwb/BvhvDcST.bo9aeRFaBEfGcinSSeyosZou7210VjW','(67) 99999-7777','admin',1,NULL,'2025-12-03 00:39:59','2025-12-03 16:22:44'),(3,'cliente1','cliente@gmail.com','$2y$10$5PO8/DHMVM.dA7GtVzm7/uoGAcqFoSbxX1s4TpYjF8iQ8.8PKFUa2','(77) 7777-7777','cliente',1,NULL,'2025-11-03 15:14:03','2025-12-04 15:13:49'),(4,'cliente2','cliente2@gmail.com','$2y$10$wFA8O9f1ll7XnsqslNXBMumus./vp5HBSY2DDold3pb1BL.YVN9iW','(77) 77777-7777','cliente',1,NULL,'2025-12-03 21:56:26','2025-12-03 21:56:26'),(5,'cliente3','cliente3@gmail.com','$2y$10$nL2upBGu6PsFoaWNplowvunu2thxDCcMBarJ.stq9Tq7kKkcRFlG6','(77) 77777-7777','cliente',1,NULL,'2025-12-03 21:59:07','2025-12-03 21:59:07'),(6,'cliente4','cliente4@gmail.com','$2y$10$7KxmXnmOCKraEIYzkjC3pumf.NRCEkt72AAVATvxCLCUM9RfoyfyG','(77) 77777-7777','cliente',1,NULL,'2025-12-03 21:59:25','2025-12-04 15:32:14'),(8,'barbeiro1','barbeiro@gmail.com','$2y$10$x6wwJeVmiP.mIXoWCZD5nek/H47rcpmeFD8X1KyUuA6J8nw8tGqV.','(11) 11111-1111','barbeiro',1,NULL,'2025-12-04 02:36:00','2025-12-04 16:18:38'),(9,'barbeiro2','barbeiro2@gmail.com','$2y$10$BbPLAAUatMZxLCZgV6CczeCUx4Q1rrWrVfgpfsf5cWpgcVYOQ3ZD2','(11) 11111-1111','barbeiro',1,NULL,'2025-12-04 02:36:28','2025-12-04 02:37:47'),(10,'barbeiro3','barbeiro3@gmail.com','$2y$10$clNGxaKMSiMxEJwjAwR0XunTZaq1gUUGUE0n11m7bKGoykGH7InaK','(11) 11111-1111','barbeiro',1,NULL,'2025-12-04 02:36:49','2025-12-04 02:37:47'),(11,'barbeiro4','barbeiro4@gmail.com','$2y$10$biQG6X6plGxlMvwK2TaTouEx4Ngsf3tJDohxcGPBew3l1nLEOdvz6','(11) 11111-1111','barbeiro',1,NULL,'2025-12-04 02:37:05','2025-12-04 02:37:47'),(12,'barbeiro5','barbeiro5@gmail.com','$2y$10$NQc86XpVAgBtcxHGPck48.H0puq40MAe3ZlK9SVxFyZ2Gegees736','(11) 11111-1111','barbeiro',1,NULL,'2025-12-04 02:37:20','2025-12-04 02:37:47');
 /*!40000 ALTER TABLE `usuarios` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -192,4 +193,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-12-04  7:43:31
+-- Dump completed on 2025-12-04 13:26:56
