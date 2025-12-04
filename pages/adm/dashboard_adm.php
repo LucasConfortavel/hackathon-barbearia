@@ -57,7 +57,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Premium Barber</title>
+    <title>Dashboard - BarberHub</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -70,7 +70,7 @@ try {
             <div class="content">
                 <!-- Stats Grid -->
                 <div class="stats-grid">
-                    <div class="stat-card">
+                    <div class="stat-card_dashboard">
                         <div class="stat-card-header">
                             <span class="stat-card-title">Total de Agendamentos</span>
                             <div class="stat-card-icon primary">
@@ -78,13 +78,9 @@ try {
                             </div>
                         </div>
                         <div class="stat-card-value"><?php echo number_format($stats['total_agendamentos']); ?></div>
-                        <div class="stat-card-change positive">
-                            <i class="fas fa-arrow-up"></i>
-                            <span>+12% este mês</span>
-                        </div>
                     </div>
                     
-                    <div class="stat-card">
+                    <div class="stat-card_dashboard">
                         <div class="stat-card-header">
                             <span class="stat-card-title">Agendamentos Hoje</span>
                             <div class="stat-card-icon success">
@@ -92,13 +88,10 @@ try {
                             </div>
                         </div>
                         <div class="stat-card-value"><?php echo number_format($stats['agendamentos_hoje']); ?></div>
-                        <div class="stat-card-change positive">
-                            <i class="fas fa-arrow-up"></i>
-                            <span>+8% que ontem</span>
-                        </div>
+
                     </div>
                     
-                    <div class="stat-card">
+                    <div class="stat-card_dashboard">
                         <div class="stat-card-header">
                             <span class="stat-card-title">Clientes Ativos</span>
                             <div class="stat-card-icon info">
@@ -106,13 +99,9 @@ try {
                             </div>
                         </div>
                         <div class="stat-card-value"><?php echo number_format($stats['clientes_ativos']); ?></div>
-                        <div class="stat-card-change positive">
-                            <i class="fas fa-arrow-up"></i>
-                            <span>+5 esta semana</span>
-                        </div>
                     </div>
                     
-                    <div class="stat-card">
+                    <div class="stat-card_dashboard">
                         <div class="stat-card-header">
                             <span class="stat-card-title">Receita do Mês</span>
                             <div class="stat-card-icon success">
@@ -120,10 +109,6 @@ try {
                             </div>
                         </div>
                         <div class="stat-card-value">R$ <?php echo number_format($stats['receita_mes'], 2, ',', '.'); ?></div>
-                        <div class="stat-card-change positive">
-                            <i class="fas fa-arrow-up"></i>
-                            <span>+18% que mês passado</span>
-                        </div>
                     </div>
                 </div>
                 

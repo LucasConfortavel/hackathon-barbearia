@@ -39,7 +39,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Serviços - Premium Barber</title>
+    <title>Serviços - BarberHub</title>
     <link rel="stylesheet" href="../../assets/css/agendamentos.css">
     <link rel="stylesheet" href="../../assets/css/servicos.css">
     <link rel="stylesheet" href="../../assets/css/style.css">

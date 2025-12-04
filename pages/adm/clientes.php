@@ -39,7 +39,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administração de Clientes - Premium Barber</title>
+    <title>Administração de Clientes - BarberHub</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -127,6 +127,7 @@ try {
                                 <th>Telefone</th>
                                 <th>Último Atendimento</th>
                                 <th>Total Agendamentos</th>
+                                <th>Status</th>
                                 <th class="text-right">Ações</th>
                             </tr>
                         </thead>
@@ -170,21 +171,22 @@ try {
                                             <td>' . $cliente['telefone'] . '</td>
                                             <td>' . $ultimo_atendimento . '</td>
                                             <td>' . $stats['total_agendamentos'] . '</td>
+                                            <td>' . ($cliente['ativo'] ? 'Ativo' : 'Inativo') . '</td>
                                             <td>
-                                                <div class="actions-cell">
-                                                    <button class="action-btn edit" onclick="openEditModal(${client.id})" aria-label="Editar">
+                                                <form class="actions-cell">
+                                                    <button type="submit" name="editar"  value=' . $cliente['id'] . '  class="action-btn edit">
                                                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                                                             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                                                         </svg>
                                                     </button>
-                                                    <button class="action-btn delete" onclick="openDeleteModal(${client.id})" aria-label="Excluir">
+                                                    <button  type="submit" name="deletar"  value=' . $cliente['id'] . '  class="action-btn delete">
                                                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                                             <polyline points="3 6 5 6 21 6"/>
                                                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
                                                         </svg>
                                                     </button>
-                                                </div>
+                                                </form>
                                             </td>
                                         </tr>';
                                 }
@@ -199,53 +201,60 @@ try {
         </div>
     </main>
 
-    <!-- Edit Modal -->
-    <div class="modal" id="editModal">
+    <!-- Editar cliente -->
+     <?php
+        if(isset($_GET["editar"])){
+            $stmt = $db->prepare("SELECT * FROM usuarios WHERE id = ?");
+            $stmt->execute([$_GET['editar']]);
+            $cliente = $stmt->fetch();
+        }
+    ?>
+    <div class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <h3>Editar Cliente</h3>
-                <button class="modal-close" id="closeEditModal" aria-label="Fechar">
+                <button class="modal-close" onclick="FecharModal()">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <line x1="18" y1="6" x2="6" y2="18"/>
                         <line x1="6" y1="6" x2="18" y2="18"/>
                     </svg>
                 </button>
             </div>
-            <form id="editForm">
-                <input type="hidden" id="editClientId">
+            <form method="POST">
+                <input type="hidden">
                 <div class="form-group">
                     <label for="editName">Nome Completo</label>
-                    <input type="text" id="editName" required>
+                    <input type="text" name="nome_cliente" value="<?=$cliente['nome']?>">
                 </div>
                 <div class="form-group">
                     <label for="editEmail">Email</label>
-                    <input type="email" id="editEmail" required>
+                    <input type="email" name="email_cliente" value="<?=$cliente['email']?>">
                 </div>
                 <div class="form-group">
                     <label for="editPhone">Telefone</label>
-                    <input type="tel" id="editPhone" required>
+                    <input type="tel" id="telefone" name="telefone_cliente" value="<?=$cliente['telefone']?>">
                 </div>
                 <div class="form-group">
                     <label for="editStatus">Status</label>
-                    <select id="editStatus" required>
-                        <option value="Ativo">Ativo</option>
-                        <option value="Inativo">Inativo</option>
+                    <select id="editStatus" name="status_cliente">
+                        <option value="1">Ativo</option>
+                        <option value="0">Inativo</option>
                     </select>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-secondary" id="cancelEditBtn">Cancelar</button>
-                    <button type="submit" class="btn-primary">Salvar Alterações</button>
+                    <button type="button" class="btn-secondary" onclick="FecharModal()">Cancelar</button>
+                    <button type="submit" name="editar_cliente" class="btn-primary">Salvar Alterações</button>
                 </div>
             </form>
         </div>
     </div>
-
-    <!-- Delete Confirmation Modal -->
-    <div class="modal" id="deleteModal">
+    
+    <!-- Deletar cliente -->
+    <div class="modal">
         <div class="modal-content modal-small">
             <div class="modal-header">
                 <h3>Confirmar Exclusão</h3>
-                <button class="modal-close" id="closeDeleteModal" aria-label="Fechar">
+                <button class="modal-close" onclick="FecharModal(1)">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <line x1="18" y1="6" x2="6" y2="18"/>
                         <line x1="6" y1="6" x2="18" y2="18"/>
@@ -256,14 +265,63 @@ try {
                 <p>Tem certeza que deseja excluir o cliente <strong id="deleteClientName"></strong>?</p>
                 <p class="warning-text">Esta ação não pode ser desfeita.</p>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-secondary" id="cancelDeleteBtn">Cancelar</button>
-                <button type="button" class="btn-danger" id="confirmDeleteBtn">Excluir Cliente</button>
-            </div>
+            <form method="POST" class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="FecharModal(1)">Cancelar</button>
+                <button type="submit" name="deletar_cliente" class="btn-danger">Excluir Cliente</button>
+            </form>
         </div>
     </div>
 
-    <script src="../../assets/js/main.js"></script>
-    <script src="../../assets/js/clientes.js"></script>
 </body>
 </html>
+
+<script src="../../assets/js/modal.js"></script>
+
+<?php
+    if(isset($_GET["editar"])){
+        echo"<script>AbrirModal()</script>";
+        if(isset($_POST["editar_cliente"])){
+            try {
+                // Editar Serviço
+                $stmt = $db->prepare("
+                    UPDATE usuarios 
+                    SET nome = :nome, email = :email, telefone = :telefone, ativo = :status
+                    WHERE id = :id
+                ");
+
+                $stmt->execute([
+                    ':nome'      => $_POST['nome_cliente'],
+                    ':email' => $_POST['email_cliente'],
+                    ':telefone'   => $_POST['telefone_cliente'],
+                    ':status'   => $_POST['status_cliente'],
+                    ':id'        => $_GET["editar"]
+                ]);
+
+                echo "<script>window.location.href='" . $_SERVER['PHP_SELF'] . "';</script>";
+                exit;
+
+            } catch (Exception $e) {
+                // Silencioso para evitar erros em produção
+            }
+        }
+    }
+
+    if(isset($_GET["deletar"])){
+        echo"<script>AbrirModal(1)</script>";
+        if(isset($_POST["deletar_cliente"])){
+            try {
+            // Deletar Serviços
+            $stmt = $db->prepare("delete from usuarios where id = :id;");
+        
+            $stmt->execute([
+                ':id'      => $_GET["deletar"],
+            ]);
+            echo "<script>window.location.href='" . $_SERVER['PHP_SELF'] . "';</script>";
+            exit;
+            
+            } catch (Exception $e) {
+                // Silencioso para evitar erros em produção
+            }
+        }
+    }
+?>

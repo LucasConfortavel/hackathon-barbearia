@@ -1,49 +1,28 @@
-// Open new appointment modal
-function openNewAppointmentModal() {
-  currentEditId = null
-  document.getElementById("appointmentModalTitle").textContent = "Novo Agendamento"
-  document.getElementById("appointmentForm").reset()
-  if (selectedDate) {
-    document.getElementById("appointmentDate").value = selectedDate
-  }
-  document.getElementById("appointmentModal").classList.add("active")
+function AbrirModal(id=0) {
+
+  modal = document.getElementsByClassName("modal")[id];
+  modal.classList.add("active");
 }
 
-// Open edit appointment modal
-function openEditAppointmentModal(id) {
-  const appointment = appointments.find((apt) => apt.id === id)
-  if (!appointment) return
-
-  currentEditId = id
-  document.getElementById("appointmentModalTitle").textContent = "Editar Agendamento"
-  document.getElementById("appointmentId").value = id
-  document.getElementById("appointmentClient").value = appointment.clientId
-  document.getElementById("appointmentService").value = appointment.service
-  document.getElementById("appointmentDate").value = appointment.date
-  document.getElementById("appointmentTime").value = appointment.time
-  document.getElementById("appointmentNotes").value = appointment.notes
-
-  document.getElementById("appointmentModal").classList.add("active")
+// Close delete service modal
+function FecharModal(id=0) {
+  modal = document.getElementsByClassName("modal")[id];
+  modal.classList.remove("active")
+  let url = window.location.protocol + "//" + window.location.host + window.location.pathname;
+  window.location.href = url;
 }
 
-// Close appointment modal
-function closeAppointmentModal() {
-  document.getElementById("appointmentModal").classList.remove("active")
-  currentEditId = null
-}
-
-// Open delete appointment modal
-function openDeleteAppointmentModal(id) {
-  const appointment = appointments.find((apt) => apt.id === id)
-  if (!appointment) return
-
-  currentDeleteId = id
-  document.getElementById("deleteAppointmentInfo").textContent = `${appointment.clientName} - ${appointment.service}`
-  document.getElementById("deleteAppointmentModal").classList.add("active")
-}
-
-// Close delete appointment modal
-function closeDeleteAppointmentModal() {
-  document.getElementById("deleteAppointmentModal").classList.remove("active")
-  currentDeleteId = null
-}
+document.getElementById('telefone').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length > 11) value = value.slice(0, 11);
+    
+    if (value.length > 6) {
+        value = value.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+    } else if (value.length > 2) {
+        value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+    } else if (value.length > 0) {
+        value = value.replace(/^(\d*)/, '($1');
+    }
+    
+    e.target.value = value;
+});

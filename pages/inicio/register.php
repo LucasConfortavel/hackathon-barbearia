@@ -76,7 +76,7 @@ if (isLoggedIn()) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro - Premium Barber</title>
+    <title>Cadastro - BarberHub</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -86,7 +86,7 @@ if (isLoggedIn()) {
             <div class="auth-header">
                 <div class="logo">
                     <i class="fas fa-cut"></i>
-                    <span>Premium Barber</span>
+                    <span>BarberHub</span>
                 </div>
                 <h1>Criar Conta</h1>
                 <p>Preencha os dados abaixo para começar</p>

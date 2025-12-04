@@ -15,7 +15,7 @@
                 'financeiro.php' => 'Financeiro',
                 'configuracoes.php' => 'Configurações'
             ];
-            echo $titles[$currentPage] ?? 'Premium Barber';
+            echo $titles[$currentPage] ?? 'BarberHub';
             ?>
         </h1>
     </div>

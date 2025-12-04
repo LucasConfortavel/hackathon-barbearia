@@ -5,7 +5,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <div class="sidebar-header">
         <div class="logo">
             <i class="fas fa-cut"></i>
-            <span>Premium Barber</span>
+            <span>BarberHub</span>
         </div>
     </div>
     

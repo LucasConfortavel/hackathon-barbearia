@@ -5,7 +5,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <div class="sidebar-header">
         <div class="logo">
             <i class="fas fa-cut"></i>
-            <span>Premium Barber</span>
+            <span>BarberHub</span>
         </div>
     </div>
     
@@ -36,24 +36,6 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             </a>
             <?php endif; ?>
         </div>
-        
-        <?php if (isAdmin()): ?>
-        <div class="nav-section">
-            <div class="nav-section-title">Administração</div>
-            <a href="relatorios.php" class="nav-link <?php echo $currentPage === 'relatorios.php' ? 'active' : ''; ?>">
-                <i class="fas fa-chart-bar"></i>
-                <span>Relatórios</span>
-            </a>
-            <a href="financeiro.php" class="nav-link <?php echo $currentPage === 'financeiro.php' ? 'active' : ''; ?>">
-                <i class="fas fa-dollar-sign"></i>
-                <span>Financeiro</span>
-            </a>
-            <a href="configuracoes.php" class="nav-link <?php echo $currentPage === 'configuracoes.php' ? 'active' : ''; ?>">
-                <i class="fas fa-cog"></i>
-                <span>Configurações</span>
-            </a>
-        </div>
-        <?php endif; ?>
     </nav>
     
     <div class="sidebar-footer">
