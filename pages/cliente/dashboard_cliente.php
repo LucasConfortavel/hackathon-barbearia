@@ -70,19 +70,7 @@ try {
             
             <div class="content">
                 <!-- Stats Grid -->
-                <div class="stats-grid">
-                    
-                    <div class="stat-card">
-                        <div class="stat-card-header">
-                            <span class="stat-card-title">Agendamentos Hoje</span>
-                            <div class="stat-card-icon success">
-                                <i class="fas fa-clock"></i>
-                            </div>
-                        </div>
-                        <div class="stat-card-value"><?php echo number_format($stats['agendamentos_hoje']); ?></div>
-                    </div>
-                    
-                </div>
+
                 
                 <!-- Quick Actions -->
                 <h2 class="section-title">Ações Rápidas</h2>

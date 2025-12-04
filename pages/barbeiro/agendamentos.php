@@ -110,7 +110,7 @@ try {
                 <section class="appointments-list-card">
                     <div class="section-header">
                         <h2>Próximos Agendamentos</h2>
-                        <button class="btn-primary" id="newAppointmentBtn">
+                        <button class="btn-primary" onclick="AbrirModal()">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                 <line x1="12" y1="5" x2="12" y2="19"/>
                                 <line x1="5" y1="12" x2="19" y2="12"/>
@@ -191,7 +191,7 @@ try {
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="appointmentModalTitle">Novo Agendamento</h3>
-                <button class="modal-close" id="closeAppointmentModal" aria-label="Fechar">
+                <button class="modal-close"  onclick="FecharModal()">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <line x1="18" y1="6" x2="6" y2="18"/>
                         <line x1="6" y1="6" x2="18" y2="18"/>
@@ -261,5 +261,6 @@ try {
 
     <script src="../../assets/js/main.js"></script>
     <script src="../../assets/js/agendamentos.js"></script>
+    <script src="../../assets/js/modal.js"></script>
 </body>
 </html>
